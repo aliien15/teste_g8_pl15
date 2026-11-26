@@ -57,17 +57,17 @@ public class Simulacao {
      * mantendo apenas uma fração da velocidade (COEFICIENTE_RESTITUICAO).
      */
     private void ressaltar() {
-        if (bola.getX() < RAIO) {
+        if (bola.getX() <= RAIO) {
             bola.setPosicao(RAIO, bola.getY());
             bola.setVelocidade(-bola.getVx(), bola.getVy());
-        } else if (bola.getX() > LARGURA - RAIO) {
+        } else if (bola.getX() >= LARGURA - RAIO) {
             bola.setPosicao(LARGURA - RAIO, bola.getY());
             bola.setVelocidade(-bola.getVx(), bola.getVy());
         }
-        if (bola.getY() < RAIO) {
+        if (bola.getY() <= RAIO) {
             bola.setPosicao(bola.getX(), RAIO);
-            bola.setVelocidade(bola.getVx(), bola.getVy() * COEFICIENTE_RESTITUICAO);
-        } else if (bola.getY() > ALTURA - RAIO) {
+            bola.setVelocidade(bola.getVx(), -bola.getVy() * COEFICIENTE_RESTITUICAO);
+        } else if (bola.getY() >= ALTURA - RAIO) {
             bola.setPosicao(bola.getX(), ALTURA - RAIO);
             bola.setVelocidade(bola.getVx(), -bola.getVy());
         }
